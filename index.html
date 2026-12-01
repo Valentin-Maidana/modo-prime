@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kito Shelby · Clase gratuita · Modo Prime</title>
+<meta name="description" content="Clase gratuita de Kito Shelby: cómo tratar tu contenido como un negocio. Dejá tus datos y desbloqueala.">
+<meta name="theme-color" content="#0a1710">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bosque-0:#07120c; --bosque-1:#0a1710; --bosque-2:#0f2218; --bosque-3:#163324; --bosque-4:#1f4632;
+  --oro:#d4af37; --oro-claro:#f3dc94; --oro-oscuro:#9a7a1e;
+  --crema:#ece5d0; --crema-suave:#b9b79f; --linea:rgba(212,175,55,.22);
+  --serif:"Cormorant Garamond",Georgia,serif; --logo:"Cinzel",Georgia,serif; --sans:"Manrope",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--bosque-1);color:var(--crema);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(900px 520px at 50% -8%,rgba(31,70,50,.85),transparent 70%),
+  radial-gradient(700px 500px at 100% 55%,rgba(212,175,55,.06),transparent 70%),
+  radial-gradient(700px 500px at 0% 85%,rgba(31,70,50,.5),transparent 70%),
+  var(--bosque-1)}
+img{max-width:100%;display:block}
+.wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 20px}
+.oro{background:linear-gradient(100deg,var(--oro-oscuro),var(--oro) 30%,var(--oro-claro) 55%,var(--oro) 78%,var(--oro-oscuro));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Encabezado */
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:rgba(10,23,16,.78);border-bottom:1px solid var(--linea)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--logo);font-weight:700;letter-spacing:.28em;font-size:17px;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;font-family:var(--sans);font-weight:700;font-size:15px;letter-spacing:.02em;color:#1a1505;background:linear-gradient(100deg,var(--oro) 0%,var(--oro-claro) 50%,var(--oro) 100%);padding:13px 22px;border-radius:999px;text-decoration:none;transition:transform .15s,box-shadow .2s;box-shadow:0 6px 24px rgba(212,175,55,.22)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 32px rgba(212,175,55,.34)}
+.btn:focus-visible,.opcion:focus-visible,input:focus-visible,.video:focus-visible{outline:2px solid var(--oro-claro);outline-offset:3px}
+.btn.chico{padding:9px 16px;font-size:14px}
+.nav-der{display:flex;align-items:center;gap:14px}
+.link-webinar{display:none;color:var(--oro-claro);font-weight:600;font-size:14px;text-decoration:none;border-bottom:1px dotted rgba(212,175,55,.5)}
+.link-webinar:hover{color:var(--oro)}
+@media(min-width:600px){.link-webinar{display:inline}}
+.aviso-webinar{display:block;max-width:560px;margin:22px auto 0;padding:12px 16px;border:1px solid var(--linea);border-radius:14px;background:rgba(212,175,55,.06);color:var(--crema-suave);font-size:14px;text-decoration:none}
+.aviso-webinar strong{color:var(--oro-claro)}
+.listo .btn{width:100%;margin-bottom:10px}
+.listo .sec{display:block;margin-top:6px;color:var(--crema-suave);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.listo .sec:hover{color:var(--crema)}
+/* Modo webinar */
+.solo-webinar{display:none}
+body.webinar .solo-webinar{display:block}
+body.webinar span.solo-webinar{display:inline}
+body.webinar .solo-clase{display:none}
+.bloque-webinar{max-width:640px;margin:34px auto 0;padding:22px 20px;border:1px solid rgba(212,175,55,.38);border-radius:18px;background:linear-gradient(160deg,rgba(22,51,36,.75),rgba(10,23,16,.75));text-align:center}
+.bloque-webinar .kicker{margin-bottom:8px}
+.bloque-webinar h3{font-size:clamp(24px,4.4vw,32px);margin-bottom:6px}
+.fecha{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin:12px auto 0;font-weight:600;font-size:15px}
+.fecha span{display:flex;align-items:center;gap:7px}
+.fecha svg{width:15px;height:15px;fill:var(--oro)}
+.horarios{margin-top:8px;font-size:13px;color:var(--crema-suave)}
+.cuenta{display:flex;justify-content:center;gap:12px;margin:18px auto 0}
+.cuenta div{min-width:68px;padding:10px 6px;border:1px solid var(--linea);border-radius:12px;background:rgba(7,18,12,.5)}
+.cuenta b{display:block;font-family:var(--serif);font-size:32px;line-height:1;color:var(--oro-claro)}
+.cuenta small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--crema-suave)}
+.bloque-webinar .btn{margin-top:18px}
+.lista{max-width:640px;margin:34px auto 0;display:grid;gap:12px;text-align:left}
+.lista li{list-style:none;display:flex;gap:14px;align-items:flex-start;background:linear-gradient(160deg,rgba(22,51,36,.7),rgba(10,23,16,.7));border:1px solid var(--linea);border-radius:14px;padding:18px 20px}
+.lista .n{font-family:var(--serif);font-size:28px;line-height:1;min-width:30px}
+.lista p{color:var(--crema-suave);font-size:16px}
+.lista strong{display:block;color:var(--crema);font-family:var(--serif);font-size:22px;margin-bottom:2px}
+.listo .recordar{font-size:14px;color:var(--crema-suave);margin:4px 0 16px}
+body.webinar .listo .btn.solo-webinar{display:inline-flex}
+.btn svg{width:14px;height:14px;fill:currentColor}
+
+/* Hero */
+.hero{padding:56px 0 30px;text-align:center}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--oro);border:1px solid var(--linea);border-radius:999px;padding:7px 16px;margin-bottom:24px;background:rgba(212,175,55,.05)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05;letter-spacing:-.005em}
+h1{font-size:clamp(42px,8.4vw,84px);max-width:13ch;margin:0 auto 20px}
+h1 em,h2 em{font-style:italic}
+.bajada{max-width:560px;margin:0 auto;color:var(--crema-suave);font-size:18px}
+.video{position:relative;display:block;width:100%;max-width:880px;margin:40px auto 0;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--linea);background:linear-gradient(140deg,var(--bosque-3),var(--bosque-0));cursor:pointer;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 6px rgba(212,175,55,.04);padding:0;color:inherit;font:inherit}
+.video .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(3px) brightness(.55);transform:scale(1.04)}
+.video .capa{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;background:radial-gradient(closest-side,rgba(7,18,12,.2),rgba(7,18,12,.75))}
+.play{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(120deg,var(--oro),var(--oro-claro));box-shadow:0 0 0 10px rgba(212,175,55,.14),0 12px 40px rgba(212,175,55,.35);transition:transform .2s}
+.video:hover .play{transform:scale(1.07)}
+.play svg{width:30px;height:30px;fill:#1a1505;margin-left:4px}
+.video .titulo{font-family:var(--serif);font-size:clamp(22px,4vw,34px);font-weight:600}
+.video .candado{font-size:14px;color:var(--crema-suave);display:flex;align-items:center;gap:8px}
+.video .candado svg{width:14px;height:14px;fill:var(--oro)}
+.video .dur{position:absolute;right:14px;bottom:14px;font-size:12px;font-weight:700;background:rgba(0,0,0,.6);padding:4px 9px;border-radius:6px}
+.video.abierto{cursor:default}
+.video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.nota-video{margin-top:16px;font-size:14px;color:var(--crema-suave)}
+
+/* Secciones */
+section{padding:72px 0}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--oro);margin-bottom:14px}
+h2{font-size:clamp(34px,5.6vw,56px);margin-bottom:22px;max-width:18ch}
+.centro{text-align:center}.centro h2{margin-left:auto;margin-right:auto}
+.sep{height:1px;background:linear-gradient(90deg,transparent,var(--linea),transparent);max-width:1040px;margin:0 auto}
+
+.historia{display:grid;gap:36px;align-items:start}
+.historia p{margin-bottom:16px;color:var(--crema-suave)}
+.historia p strong{color:var(--crema);font-weight:600}
+.cita{font-family:var(--serif);font-style:italic;font-size:26px;line-height:1.25;color:var(--oro-claro);border-left:2px solid var(--oro);padding-left:18px;margin:26px 0 0}
+.fotos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.foto{aspect-ratio:4/5;border-radius:14px;border:1px solid var(--linea);background:linear-gradient(160deg,var(--bosque-3),var(--bosque-0));overflow:hidden;display:grid;place-items:center;position:relative}
+.foto:first-child{grid-column:1/3;aspect-ratio:16/10}
+.foto img{width:100%;height:100%;object-fit:cover}
+.pend{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(212,175,55,.55);text-align:center;padding:12px}
+
+.puntos{display:grid;gap:16px;margin-top:34px}
+.punto{background:linear-gradient(160deg,rgba(22,51,36,.7),rgba(10,23,16,.7));border:1px solid var(--linea);border-radius:16px;padding:26px;text-align:left}
+.punto .n{font-family:var(--serif);font-size:44px;line-height:1;margin-bottom:10px}
+.punto h3{font-size:26px;margin-bottom:8px}
+.punto p{color:var(--crema-suave);font-size:16px}
+
+.testis{display:grid;gap:16px;margin-top:34px}
+.testi{border:1px dashed rgba(212,175,55,.4);border-radius:16px;padding:26px;min-height:170px;display:grid;place-items:center;background:rgba(15,34,24,.5)}
+
+/* Formulario */
+#formulario{scroll-margin-top:80px}
+.tarjeta{max-width:560px;margin:0 auto;background:linear-gradient(170deg,var(--bosque-3),var(--bosque-2) 60%);border:1px solid rgba(212,175,55,.38);border-radius:22px;padding:30px 24px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.progreso{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--oro);margin-bottom:10px}
+.barra{height:3px;background:rgba(212,175,55,.15);border-radius:3px;margin-bottom:26px;overflow:hidden}
+.barra i{display:block;height:100%;width:25%;background:linear-gradient(90deg,var(--oro),var(--oro-claro));transition:width .35s}
+.paso{display:none}.paso.activo{display:block;animation:entra .35s ease}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.paso h3{font-size:clamp(28px,5vw,36px);margin-bottom:6px}
+.paso .ayuda{color:var(--crema-suave);font-size:15px;margin-bottom:20px}
+input[type=text],input[type=email],input[type=tel]{width:100%;background:rgba(7,18,12,.7);border:1px solid var(--linea);border-radius:12px;padding:16px;color:var(--crema);font:500 17px var(--sans);margin-bottom:8px}
+input::placeholder{color:#6f7a6c}
+input:focus{border-color:var(--oro)}
+.error{min-height:22px;color:#f0a58c;font-size:14px;margin-bottom:8px}
+.acciones{display:flex;gap:12px;align-items:center}
+.acciones .btn{flex:1}
+.atras{background:none;border:0;color:var(--crema-suave);font:600 14px var(--sans);cursor:pointer;padding:12px 6px}
+.atras:hover{color:var(--crema)}
+.opcion{display:block;width:100%;text-align:left;background:rgba(7,18,12,.6);border:1px solid var(--linea);border-radius:12px;padding:16px;color:var(--crema);font:600 16px var(--sans);cursor:pointer;margin-bottom:10px;transition:border-color .15s,background .15s}
+.opcion small{display:block;font-weight:400;color:var(--crema-suave);font-size:14px;margin-top:2px}
+.opcion:hover{border-color:var(--oro)}
+.opcion.elegida{border-color:var(--oro);background:rgba(212,175,55,.12)}
+.legal{font-size:12.5px;color:#8a9383;text-align:center;margin-top:18px}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+.listo{text-align:center}
+.listo .tilde{width:64px;height:64px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;background:linear-gradient(120deg,var(--oro),var(--oro-claro))}
+.listo .tilde svg{width:28px;height:28px;fill:none;stroke:#1a1505;stroke-width:3}
+
+footer{border-top:1px solid var(--linea);padding:34px 0 46px;text-align:center;font-size:13px;color:#8a9383}
+footer .logo{display:block;margin-bottom:6px}
+footer .lema{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--crema-suave);margin-bottom:16px}
+footer p{max-width:640px;margin:0 auto}
+
+@media(min-width:820px){
+  .hero{padding-top:76px}
+  .historia{grid-template-columns:1.1fr .9fr;gap:56px}
+  .puntos,.testis{grid-template-columns:repeat(3,1fr)}
+  .tarjeta{padding:40px}
+  section{padding:96px 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="logo oro">KITO SHELBY</a>
+    <nav class="nav-der">
+      <a class="link-webinar solo-webinar" href="#webinar" id="link-webinar">Webinar en vivo</a>
+      <button class="btn chico" data-ver>
+        <svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg> Ver clase gratis
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero wrap">
+    <span class="eyebrow solo-clase">Clase gratuita</span><span class="eyebrow solo-webinar">Clase gratuita + webinar en vivo</span>
+    <h1>Esto no es plata fácil. <em class="oro">Es un negocio.</em></h1>
+    <p class="bajada">Arranqué de cero y hace más de 6 años que vivo de crear contenido. En esta clase te cuento cómo lo trabajo: atraer gente, leerla y venderle sin incomodar.</p>
+
+    <button class="video" id="video" data-ver aria-label="Ver la clase gratuita">
+      <!-- Cuando esté la portada: <img class="poster" src="img/portada.jpg" alt=""> -->
+      <span class="capa">
+        <span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
+        <span class="titulo">Clase gratuita</span>
+        <span class="candado"><svg viewBox="0 0 24 24"><path d="M17 9V7A5 5 0 007 7v2H5v12h14V9zm-8 0V7a3 3 0 016 0v2z"/></svg> Completá el formulario para desbloquear la clase</span>
+      </span>
+    </button>
+    <p class="nota-video" id="nota-video">Sin costo. Dejás tus datos y entrás a la comunidad, donde está la clase completa.</p>
+    <div class="bloque-webinar solo-webinar" id="webinar">
+      <p class="kicker">Webinar en vivo · gratis</p>
+      <h3>Armá tu negocio con un sistema, <em class="oro">no con suerte</em></h3>
+      <p class="bajada" style="font-size:16px">Una hora y media en vivo con Kito. Lo que no te cuenta nadie de cómo se construye esto de verdad. Por YouTube, link privado: te llega por mail y WhatsApp el mismo día.</p>
+      <div class="fecha">
+        <span><svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2zm0 16H5V9h14z"/></svg> <span id="w-fecha"></span></span>
+        <span><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg> <span id="w-hora"></span></span>
+      </div>
+      <p class="horarios" id="w-horarios"></p>
+      <div class="cuenta" id="cuenta" aria-label="Cuenta regresiva">
+        <div><b id="c-d">--</b><small>días</small></div>
+        <div><b id="c-h">--</b><small>horas</small></div>
+        <div><b id="c-m">--</b><small>min</small></div>
+      </div>
+      <button type="button" class="btn" data-ver>Reservar mi lugar gratis</button>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+
+  <section class="wrap">
+    <div class="historia">
+      <div>
+        <p class="kicker">Mi historia</p>
+        <h2>De compartir pieza con mi hermana a <em class="oro">elegir romperla</em></h2>
+        <p>Cuando arranqué vivía en lo de mi mamá y compartía pieza con mi hermana. No tenía contactos, ni equipo, ni nadie que me explicara cómo era esto.</p>
+        <p>Fui aprendiendo a los golpes. Y cuando las cosas empezaban a funcionar, <strong>me estafaron: perdí todas mis cuentas y volví a la casa de mi mamá</strong>. Me quedé sin nada.</p>
+        <p>Ahí entendí que esto no se trata de subir contenido y esperar. <strong>Las redes te traen personas; convertirlas en clientes es otro trabajo</strong>, y se aprende. Volví a empezar con un plan, y esta vez lo traté como un negocio.</p>
+        <p>Hoy armé lo que me hubiera gustado tener cuando empecé.</p>
+        <p class="cita">“Vender no es adivinar. Vender es leer.”</p>
+      </div>
+      <div class="fotos">
+        <!-- Reemplazar cada .pend por <img src="img/foto-1.jpg" alt="..."> -->
+        <div class="foto"><span class="pend">Foto de Kito<br>(pendiente)</span></div>
+        <div class="foto"><span class="pend">Foto<br>(pendiente)</span></div>
+        <div class="foto"><span class="pend">Foto<br>(pendiente)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sep"></div>
+
+  <section class="wrap centro">
+    <p class="kicker">En la clase</p>
+    <h2>Lo que vas a ver <em class="oro">en la clase</em></h2>
+    <div class="puntos">
+      <div class="punto"><div class="n oro">I</div><h3>Atraer</h3><p>Por qué subir contenido no alcanza, y qué hacer para que las redes te traigan a la gente correcta.</p></div>
+      <div class="punto"><div class="n oro">II</div><h3>Leer</h3><p>Primero preguntás. Cómo entender qué busca cada persona antes de ofrecerle nada.</p></div>
+      <div class="punto"><div class="n oro">III</div><h3>Vender</h3><p>Plan semanal, contenido grabado de antemano y horarios fijos: el sistema que uso todos los días.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap centro solo-webinar" style="padding-top:0">
+    <p class="kicker">En el vivo</p>
+    <h2>Con qué te vas a ir <em class="oro">del webinar</em></h2>
+    <ul class="lista">
+      <li><span class="n oro">I</span><div><strong>El mapa completo</strong><p>Las 7 partes de un negocio de creadora, en orden, y en cuál estás vos hoy.</p></div></li>
+      <li><span class="n oro">II</span><div><strong>Por qué subir contenido no alcanza</strong><p>Qué hace que te paguen de verdad y qué estás regalando sin darte cuenta.</p></div></li>
+      <li><span class="n oro">III</span><div><strong>Cómo se lee a quien te paga</strong><p>El método de preguntas de Kito antes de ofrecer nada. Vender no es adivinar.</p></div></li>
+      <li><span class="n oro">IV</span><div><strong>Los 3 errores que queman cuentas</strong><p>Los que Kito cometió y los que ve todos los días. Cómo no repetirlos.</p></div></li>
+      <li><span class="n oro">V</span><div><strong>Cómo seguir después</strong><p>Al final, el acceso de fundadoras al curso completo. Solo para quienes estén en vivo.</p></div></li>
+    </ul>
+  </section>
+
+  <div class="sep"></div>
+
+  <section class="wrap centro">
+    <p class="kicker">Resultados</p>
+    <h2>Lo que dicen <em class="oro">quienes ya lo aplicaron</em></h2>
+    <!-- PENDIENTE: solo testimonios y capturas reales, con permiso. Si no hay, borrar esta sección antes de publicar. -->
+    <div class="testis">
+      <div class="testi"><span class="pend">Testimonio real<br>(pendiente)</span></div>
+      <div class="testi"><span class="pend">Captura real<br>(pendiente)</span></div>
+      <div class="testi"><span class="pend">Testimonio real<br>(pendiente)</span></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="formulario">
+    <div class="tarjeta">
+      <form id="form" novalidate>
+        <div class="progreso"><span id="paso-txt">Paso 1 / 4</span><span class="solo-clase">Desbloqueá tu clase</span><span class="solo-webinar">Tu lugar en el webinar</span></div>
+        <div class="barra"><i id="barra"></i></div>
+        <input class="hp" type="text" name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="paso activo" data-paso="1">
+          <h3>¿Cómo te llamás?</h3>
+          <p class="ayuda">Para hablarte por tu nombre.</p>
+          <input type="text" name="nombre" placeholder="Tu nombre" autocomplete="given-name" maxlength="60">
+          <div class="error" role="alert"></div>
+          <div class="acciones"><button type="button" class="btn" data-sig>Continuar</button></div>
+        </div>
+
+        <div class="paso" data-paso="2">
+          <h3>¿Cuál es tu correo?</h3>
+          <p class="ayuda"><span class="solo-clase">Con ese correo entrás a la comunidad.</span><span class="solo-webinar">Con ese correo entrás a la comunidad y te llega el link del webinar.</span></p>
+          <input type="email" name="correo" placeholder="tucorreo@ejemplo.com" autocomplete="email" inputmode="email" maxlength="120">
+          <div class="error" role="alert"></div>
+          <div class="acciones"><button type="button" class="atras" data-atras>← Atrás</button><button type="button" class="btn" data-sig>Continuar</button></div>
+        </div>
+
+        <div class="paso" data-paso="3">
+          <h3>¿Tu WhatsApp?</h3>
+          <p class="ayuda"><span class="solo-clase">Opcional. Solo si querés que te escribamos directo.</span><span class="solo-webinar">Por ahí te mandamos el link y el recordatorio del webinar. Con código de país.</span></p>
+          <input type="tel" name="whatsapp" placeholder="+54 9 11 1234 5678" autocomplete="tel" inputmode="tel" maxlength="24">
+          <div class="error" role="alert"></div>
+          <div class="acciones"><button type="button" class="atras" data-atras>← Atrás</button><button type="button" class="btn" data-sig>Continuar</button></div>
+        </div>
+
+        <div class="paso" data-paso="4">
+          <h3>¿Estás dispuesto/a a invertir en vos para hacer un cambio en tu vida?</h3>
+          <p class="ayuda">Elegí la que más te represente hoy.</p>
+          <button type="button" class="opcion" data-inv="si-listo">Sí, estoy listo/a<small>Quiero empezar cuanto antes.</small></button>
+          <button type="button" class="opcion" data-inv="si-ver-clase">Sí, mostrame cómo<small>Quiero ver la clase y dar el paso.</small></button>
+          <div class="error" role="alert"></div>
+          <div class="acciones"><button type="button" class="atras" data-atras>← Atrás</button><button type="submit" class="btn" id="enviar"><span class="solo-clase">Desbloquear la clase</span><span class="solo-webinar">Reservar mi lugar</span></button></div>
+        </div>
+
+        <div class="paso listo" data-paso="5">
+          <div class="tilde"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h3>¡Listo, <span id="saludo"></span>!</h3>
+          <p class="ayuda solo-webinar">Tu lugar está reservado: <span id="w-resumen"></span>. El link privado te llega por mail y WhatsApp ese mismo día. Mientras tanto, la clase gratuita te espera adentro de <strong>Modo Prime</strong>, la comunidad de Kito. Entrá con este mismo correo.</p>
+          <p class="ayuda solo-clase">La clase completa está adentro de <strong>Modo Prime</strong>, la comunidad gratis de Kito. Entrá con este mismo correo y arrancá por "Empezá acá".</p>
+          <a class="btn solo-webinar" id="btn-cal" href="#" target="_blank" rel="noopener">Agendar el webinar en mi calendario</a>
+          <a class="btn" id="btn-skool" href="#" target="_blank" rel="noopener">Entrar a la comunidad (gratis)</a>
+          <a class="btn" id="btn-wsp" href="#" target="_blank" rel="noopener" hidden>Sumarme al WhatsApp de Modo Prime</a>
+          <p class="recordar solo-webinar">Si no ves el mail, revisá promociones o spam y marcá la dirección como segura.</p>
+        </div>
+
+        <p class="legal" id="legal">Tus datos están seguros. Nada de spam. Al enviar aceptás que te contactemos por este tema.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo oro">KITO SHELBY</span>
+    <p class="lema">El camino hacia el Prime · El brillo es propio</p>
+    <p>Los resultados dependen del trabajo de cada persona. Nada de lo que se muestra acá es una promesa ni una garantía de ingresos.</p>
+  </div>
+</footer>
+
+<script>
+/* ============ CONFIGURACIÓN (lo único que hay que tocar) ============ */
+const CONFIG = {
+  // Adónde se mandan los datos (Google Sheets con Apps Script, Make, ManyChat, etc.).
+  // Vacío = modo prueba: no se envía nada, solo queda en este navegador.
+  ENDPOINT: "https://script.google.com/macros/s/AKfycbzLQ326XoizF-Iw74DDKovlqKSwP9fNPwPJvg-f-RO2z8Xl68a7axv55I-f7r8619ot/exec",
+  // Video de la clase en la landing (opcional: si está vacío, la clase se ve adentro de Skool).
+  VIDEO: "",
+  // Comunidad en Skool: adonde va la gente después del formulario.
+  SKOOL: "https://www.skool.com/modo-prime-1878/about",
+  // Link de invitación a la comunidad de WhatsApp (vacío = no se muestra el botón).
+  WHATSAPP: "",
+  // Webinar: mientras FIN_UTC sea futuro, la página está en "modo webinar" (misma landing, misma planilla).
+  // Para el próximo lanzamiento, cambiar las fechas y los textos acá. INICIO_UTC vacío = sin webinar.
+  WEBINAR: {
+    INICIO_UTC: "2026-12-21T23:00:00Z",   // 20:00 Argentina = 23:00 UTC
+    FIN_UTC: "2026-12-22T00:30:00Z",
+    FECHA: "Domingo 21 de diciembre",
+    FECHA_CORTA: "dom 21/12",
+    HORA: "20:00 Argentina",
+    HORARIOS: "17:00 México · 18:00 Colombia y Perú · 20:00 Chile y Uruguay · 00:00 España (ya lunes)",
+    CAMPANA: "webinar-21-12",
+    TITULO_CAL: "Webinar en vivo con Kito Shelby · Modo Prime"
+  },
+  PASOS: 4
+};
+/* ==================================================================== */
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const form = $("#form"), video = $("#video");
+let paso = 1, inversion = "", abierto = false;
+const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+const leer = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+
+function mostrar(n) {
+  paso = n;
+  $$(".paso").forEach(p => p.classList.toggle("activo", +p.dataset.paso === n));
+  const fin = n > CONFIG.PASOS;
+  $("#paso-txt").textContent = fin ? "Completado" : `Paso ${n} / ${CONFIG.PASOS}`;
+  $("#barra").style.width = Math.min(100, n / CONFIG.PASOS * 100) + "%";
+  $("#legal").hidden = fin;
+  const campo = $(".paso.activo input");
+  if (campo && n > 1) campo.focus({ preventScroll: true });
+}
+
+function validar(n) {
+  const p = $(`.paso[data-paso="${n}"]`), err = $(".error", p), campo = $("input", p);
+  let msg = "";
+  const v = campo ? campo.value.trim() : "";
+  if (n === 1 && v.length < 2) msg = "Escribí tu nombre.";
+  if (n === 2 && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = "Revisá el correo: parece incompleto.";
+  if (n === 3 && v && v.replace(/\D/g, "").length < 8) msg = "Ese número parece corto. Podés dejarlo vacío.";
+  if (n === 3 && EN_WEBINAR && v.replace(/\D/g, "").length < 8) msg = "Necesitamos tu WhatsApp para mandarte el link del webinar. Con código de país.";
+  if (n === 4 && !inversion) msg = "Elegí una opción.";
+  err.textContent = msg;
+  return !msg;
+}
+
+$$("[data-sig]").forEach(b => b.onclick = () => validar(paso) && mostrar(paso + 1));
+$$("[data-atras]").forEach(b => b.onclick = () => mostrar(paso - 1));
+$$(".paso input").forEach(i => i.addEventListener("keydown", e => {
+  if (e.key === "Enter") { e.preventDefault(); validar(paso) && mostrar(paso + 1); }
+}));
+$$("[data-inv]").forEach(b => b.onclick = () => {
+  inversion = b.dataset.inv;
+  $$("[data-inv]").forEach(o => o.classList.toggle("elegida", o === b));
+  $('.paso[data-paso="4"] .error').textContent = "";
+});
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  for (let n = 1; n <= CONFIG.PASOS; n++) if (!validar(n)) return mostrar(n);
+  if (form.sitio.value) return; // trampa para bots
+  const q = new URLSearchParams(location.search);
+  const datos = {
+    nombre: form.nombre.value.trim(),
+    correo: form.correo.value.trim().toLowerCase(),
+    whatsapp: form.whatsapp.value.trim(),
+    dispuesto_a_invertir: inversion,
+    fecha: new Date().toISOString(),
+    // De qué anuncio vino (para atar cada contacto a su anuncio)
+    utm_source: q.get("utm_source") || (EN_WEBINAR ? "webinar" : "landing-clase"),
+    utm_campaign: q.get("utm_campaign") || (EN_WEBINAR ? CONFIG.WEBINAR.CAMPANA : ""),
+    utm_content: q.get("utm_content") || "", anuncio: q.get("ad") || ""
+  };
+  const btn = $("#enviar"), textoEnviar = btn.innerHTML; btn.disabled = true; btn.textContent = "Enviando…";
+  try {
+    if (CONFIG.ENDPOINT) {
+      await fetch(CONFIG.ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(datos) });
+    } else {
+      console.warn("MODO PRUEBA: falta CONFIG.ENDPOINT, el contacto no se envió a ningún lado.", datos);
+    }
+  } catch (err) {
+    btn.disabled = false; btn.innerHTML = textoEnviar;
+    $('.paso[data-paso="4"] .error').textContent = "No se pudo enviar. Revisá tu conexión y probá de nuevo.";
+    return;
+  }
+  guardar("kito_clase", "1"); guardar("kito_nombre", datos.nombre);
+  $("#saludo").textContent = datos.nombre.split(" ")[0];
+  mostrar(CONFIG.PASOS + 1);
+  desbloquear();
+  if (CONFIG.VIDEO) setTimeout(() => verClase(true), 900);
+});
+
+// Modo webinar: se activa solo mientras la fecha no pasó
+const W = CONFIG.WEBINAR || {};
+const EN_WEBINAR = !!(W.INICIO_UTC && new Date(W.FIN_UTC || W.INICIO_UTC) > Date.now());
+document.body.classList.toggle("webinar", EN_WEBINAR);
+if (EN_WEBINAR) {
+  $("#w-fecha").textContent = W.FECHA; $("#w-hora").textContent = W.HORA; $("#w-horarios").textContent = W.HORARIOS;
+  $("#w-resumen").textContent = W.FECHA.toLowerCase() + ", " + W.HORA;
+  $("#link-webinar").textContent = "Webinar en vivo · " + W.FECHA_CORTA;
+  const fmt = s => s.replace(/[-:]/g, "").replace(".000", "");
+  $("#btn-cal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(W.TITULO_CAL)
+    + "&dates=" + fmt(W.INICIO_UTC) + "/" + fmt(W.FIN_UTC || W.INICIO_UTC)
+    + "&details=" + encodeURIComponent("El link privado llega por mail y WhatsApp el mismo día. Comunidad: " + CONFIG.SKOOL);
+  const cuenta = () => {
+    const dif = new Date(W.INICIO_UTC) - Date.now();
+    if (dif <= 0) { $("#cuenta").innerHTML = '<div><b>EN VIVO</b><small>ahora</small></div>'; return; }
+    $("#c-d").textContent = Math.floor(dif / 864e5); $("#c-h").textContent = Math.floor(dif % 864e5 / 36e5); $("#c-m").textContent = Math.floor(dif % 36e5 / 6e4);
+  };
+  cuenta(); setInterval(cuenta, 30000);
+}
+
+// Links de la pantalla final
+$("#btn-skool").href = CONFIG.SKOOL;
+if (CONFIG.WHATSAPP) { $("#btn-wsp").href = CONFIG.WHATSAPP; $("#btn-wsp").hidden = false; }
+
+function desbloquear() {
+  abierto = true;
+  $(".candado", video).lastChild.textContent = CONFIG.VIDEO ? " Tocá para ver la clase" : " Tocá para entrar a la comunidad y ver la clase";
+  $("#nota-video").textContent = CONFIG.VIDEO ? "Clase desbloqueada. Mirala completa." : "Clase desbloqueada: está adentro de la comunidad Modo Prime.";
+  $$("header [data-ver]").forEach(b => b.lastChild.textContent = " Ver la clase");
+}
+
+function reproducir() {
+  if (video.classList.contains("abierto")) return;
+  video.classList.add("abierto");
+  const v = CONFIG.VIDEO;
+  if (!v) {
+    $(".titulo", video).textContent = "Acá va el video de la clase";
+    $(".candado", video).textContent = "Falta cargar el link en CONFIG.VIDEO";
+    $(".play", video).style.display = "none";
+  } else if (/\.(mp4|webm|mov)(\?|$)/i.test(v)) {
+    video.innerHTML = `<video src="${v}" controls autoplay playsinline></video>`;
+  } else {
+    video.innerHTML = `<iframe src="${v}${v.includes("?") ? "&" : "?"}autoplay=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Clase gratuita"></iframe>`;
+  }
+}
+
+function verClase(auto) {
+  if (!abierto) {
+    $("#formulario").scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(() => { const c = $(".paso.activo input"); c && c.focus({ preventScroll: true }); }, 700);
+    return;
+  }
+  if (!CONFIG.VIDEO) { if (auto !== true) window.open(CONFIG.SKOOL, "_blank", "noopener"); return; }
+  video.scrollIntoView({ behavior: "smooth", block: "center" });
+  reproducir();
+}
+$$("[data-ver]").forEach(b => b.addEventListener("click", () => verClase()));
+
+// Si ya dejó sus datos en este navegador, no se los pedimos de nuevo
+if (leer("kito_clase") === "1") {
+  desbloquear();
+  $("#saludo").textContent = (leer("kito_nombre") || "").split(" ")[0];
+  mostrar(CONFIG.PASOS + 1);
+}
+</script>
+</body>
+</html>
