@@ -10,7 +10,7 @@
   número que sube, punto en el globo, fila en la lista, ka-ching y festejo en cada hito.
   Servir con: python -m http.server 8732   (en esta carpeta)  →  http://localhost:8732/
   Modo demo (ventas simuladas, para ver cómo se ve): http://localhost:8732/?demo=1
-  Modo show (compras simuladas sobre los datos reales, para mostrar): ...?show=1200&cada=20
+  Modo show (compras simuladas sobre los datos reales, para mostrar): ...?show=1200 (una cada 3 a 7 s; cada=20 o cada=5-10 cambia el ritmo). ?liviano=1 fuerza el modo liviano (tele).
 -->
 <style>
 /* MAID STUDIOS — Dark Glass · base.css
@@ -323,6 +323,15 @@ footer { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padd
   .demo-tag { --c: var(--purple); }
 
   /* Pantallas apaisadas chicas (Smart TV que reporta 960 u 1280 px): mismas 3 columnas, más angostas */
+  /* Modo liviano (Smart TV / equipos lentos): sin desenfoques, que son lo más caro de dibujar */
+  html.liviano .card, html.liviano .nav, html.liviano .toast, html.liviano .hito-overlay { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  html.liviano .card, html.liviano .nav { background: rgba(14, 18, 26, .92); box-shadow: none; }
+  html.liviano .toast { background: rgba(14, 18, 26, .96); }
+  html.liviano .hito-overlay { background: rgba(0,0,0,.86); }
+  html.liviano .glow::before, html.liviano .glow::after { filter: none; opacity: .12; }
+  html.liviano .hero.flash { box-shadow: none; }
+  .globe-card canvas, #confeti { will-change: transform; }
+
   @media (max-width: 1100px) and (orientation: landscape) {
     main.board { grid-template-columns: minmax(240px, 300px) minmax(0, 1fr) minmax(220px, 270px); gap: 10px; padding: 10px 12px 12px; }
     .card { padding: 12px 14px; }
@@ -460,6 +469,15 @@ try {
   if (location.hash.includes("salir")) { localStorage.removeItem("tablero.clave"); CLAVE = null; }
 } catch (e) {}
 const REMOTO = !!CLAVE && !DEMO && !location.hostname.match(/^(localhost|127\.0\.0\.1)$/);
+// Modo liviano: Smart TV o equipos lentos. Se activa con ?liviano=1, por el navegador de la tele, o solo
+// si los primeros cuadros salen lentos (menos de ~40 fps). ?liviano=0 lo apaga.
+let LIVIANO = PARAMS.get("liviano") === "1" || (PARAMS.get("liviano") !== "0" && /smart-?tv|tizen|web0s|webos|bravia|android tv|hbbtv|netcast|vidaa|aquos|philipstv|crkey/i.test(navigator.userAgent));
+function activarLiviano() { if (LIVIANO) return; LIVIANO = true; document.documentElement.classList.add("liviano"); }
+if (LIVIANO) document.documentElement.classList.add("liviano");
+if (!LIVIANO && PARAMS.get("liviano") !== "0") {
+  let n = 0, lento = 0, prev = performance.now();
+  (function medir(t) { const dt = t - prev; prev = t; if (n > 10 && dt > 26) lento++; if (++n < 90) requestAnimationFrame(medir); else if (lento > 25) activarLiviano(); })(performance.now());
+}
 const CADA_MS = REMOTO ? 15000 : 10000;   // cada cuánto se releen los datos
 const LAND_B64 = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//gAAD//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//////Hf///8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/////////////AAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAB/////////////wAAAAX/8AAP8AAAAAAfwAAAAAAAAAAAAAAAAAAAAAAAAAOB////g////////AAAAD//wAAAAAAAAAAH/gAAAAAAAAAAAAAAAAAAAAAAAeP3vv/7////////+AAAAB//AAAAAAAAAAAAf8AAAAAAAAAAAAAAAAAAAAAA8+AL4f/g////////+AAAAAfvgAAAAAAAAAAAF+AAAAAAAAAAAAAAAAAAAAAH/3R////gP////////AAAAAHAAAAAAAf4AAAHP//AAAA8AAAAAAAAAAAAAAACP/5///8AAAf/////+AAAAAAAAAAAAf+AAAH////gAAD//gAAAAAAAAAAAAAf4+AN//+AAAP/////+AAAAAAAAAAAAeAAAAP///4AAAA/nAAAAAAAAAAAAAAf/B8///3wAAH/////8AAAAAAAAAAAB4AEAP//////H4AfAAAAAAAAAAAAAAA//+5/9//4AAD/////wAAAAAAAAAAAHwAHt////////8Af/AAAAA4AABgAAAA///8f8///AAD/////wAAAAAAAiAAAHwA//////////8///gQAADwAA//+gAOYf//1+///+AB/////4AAAAAAH/wAAB8A/v/////////////8AIDAAD///+P/////v/j///AB////+AAAAAAAf//gAAA+/////////////////P+4Af//////////H/z4f/AAf///4AAAAAAD///4eB//////////////////////AH/////////////45/wA///8AAAAAAAP////e///////////////////////4f/////////////gD/+A///wAycAAAAf//////////////////////////////////////////7g/+4Af//AB/+AAAA/+f+f///////////////////////jwf/////////////9//oAf/wAA/8AAAD/8//////////////////////////APH////////////PcB/wAP/gAAfgAAAP///////////////////////////+ACP////////////A///gAD/AAAAAAAB//H//////////////////////////AAf///////////wAG/5AAD/AAAAAAAD//H/////////////////////////gAA////////////wAA/4QAB+AAAAAAAB//n//////////////////////D/+AAAb/zwn///////wAA/44AAAAAAAAAAB//D//////////////////////D6IAAAAv4AA///////4AB//8AAAAAAAAA4B5/B///////////////////4AYPgAAAAAH8AAD///////AAf/8AAAAAAAAA+AP/3///////////////////gAA/wAAAAAfQAAB///////wAf/+AAAAAAAAB8AO+n///////////////////AAB/wAAAAD8AAAA////////x///gAAAAAAAD8AP4H//////////////////+AAB/AAAAAGAAAAD////////z///4AAAAAAAH/AP////////////////////+yAB/gAAAAAAAAADP///////x///+AAAAAAAPfj//////////////////////+AB+AAAAAAAAAABv///////5///+AAAAAAAPfz///////////////////////AA4AAAAAAAAAAAD///////////+AAAAAAAM/////////////////////////AA4AAAAAAAAAAAH///////////MAAAAAAAA////////////////////////7AAAAAAAAAAAAAAH//////////+fgAAAAAAAj///////////////////////7AAAAAAAAAAAAAAA//////////w/wAAAAAAAf///////////////////////+gAAAAAAAAAAAAAAf/////////x/wAAAAAAAf///////////////////////yAAAAAAAAAAAAAAAf/////////9DgAAAAAAAD////////7//////////////nAAAAAAAAAAAAAAAP//////////gAAAAAAAAD/////P//n/////////////+GAAAAAAAAAAAAAAAf/////////4AAAAAAAAAD/////Hf+P/////////////8HQAAAAAAAAAAAAAAf////////5gAAAAAAAAP//3z/+AH/H/////////////8PwAAAAAAAAAAAAAAf////////wAAAAAAAAAH/4P5/8HB/D/////////////wfgAAAAAAAAAAAAAAf////////4AAAAAAAAAP/8M+f//n/y////////////8AdAAAAAAAAAAAAAAAf////////gAAAAAAAAAH/gMP/////7////////////8AcAAAAAAAAAAAAAAAP///////8AAAAAAAAAAP/AMH/P///x///////////fwAMAAAAAAAAAAAAAAAP///////8AAAAAAAAAAP/gI/Pv///h//////////+T4AYAAAAAAAAAAAAAAAH///////4AAAAAAAAAAH/A3+Hn///5///////////78C4AAAAAAAAAAAAAAAD///////4AAAAAAAAAAH8//MHH///////////////48D4AAAAAAAAAAAAAAAB///////4AAAAAAAAAAB//+IB4P//////////////A8/4AAAAAAAAAAAAAAAB///////wAAAAAAAAAAB//+AAgP//////////////g7/gAAAAAAAAAAAAAAAAf//////AAAAAAAAAAAH///AAAB//////////////gH8AAAAAAAAAAAAAAAAAP/////8AAQAAAAAAAAP///8PAD//////////////wHwAAAAAAAAAAAAAAAAAH/////4AAAAAAAAAAAP///+f/7//////////////wDAAAAAAAAAAAAAAAAAAH/////4AAAAAAAAAAAP/////////////////////wAAAAAAAAAAAAAAAAAAAD////i8AAAAAAAAAAAf/////////////////////4AAAAAAAAAAAAAAAAAAAB///gAcAAAAAAAAAAB//////////v///////////wAAAAAAAAAAAAAAAAAAAD//+AAcgAAAAAAAAAD//////////3///////////gAAAAAAAAAAAAAAAAAAAA7/+AAdwAAAAAAAAAH///////+//9///////////AAAAAAAAAAAAAAAAAAAAAf/+AANgAAAAAAAAAH///////+//8f//////////QAAAAAAAAAAAAAAAAAAAAc/+AABgAAAAAAAAAP///////+f//4Af///////+wAAAAAAAAAAAAAAAAAAAAGf+AAcgAAAAAAAAAf////////P//+Af///////8wAAAAAAAAAAAAIAAAAAAAGf+AB/gAAAAAAAAAf////////n///AH///////wwAAAAAAAAAAAAPAAAAAAAAP+A9H4AAAAAAAAA/////////3///AD///v//8AgAAAAAAAAAAAABgAAAAAAAP+B8B8AAAAAAAAA/////////n//+AD//8P/+YAAAAAAAAAAAAAABwAAAAAAAP/B4A/4AAAAAAAAf////////z//8AA//wH/88AAAAAAAAAAAAAAAgAAAAAAAD//4B3/gAAAAAAAf////////x//8AAf/AD/+4A4AAAAAAAAAAAAAAAAAAAAAB//wAwjgAAAAAAAf////////5//4AAf/AD/+AA4AAAAAAAAAAAAAAAAAAAAAAP/0AAAAAAAAAAAf////////4//gAAf+AD//gB4AAAAAAAAAAAAAAAAAAAAAADP/gAAAAAAAAAAf////////8/+AAAf4ADf/gBwAAAAAAAAAAAAAAAAAAAAAAAH/gAAAAAAAAAA///////////wAAAP4AAf/gA4AAAAAAAAAAAAAAAAAAAAAAAD/gAAAAAAAAAAf//////////gAAAP4AAP/wA8AAAAAAAAAAAAAAAAAAAAAAAAPgAoAAAAAAAAf/////////8MAAAPwAAP/wAzAAAAAAAAAAAAAAAAAAAAAAAAHgH8AAAAAAAAf/////////x8AAAHwAAMfwBfAAAAAAAAAAAAAAAAAAAAAAAADgP//AAAAAAAH//////////8AAADwAAMfADfAAAAAAAAAAAAAAAAAAAAAAAAD/f//AAAAAAAH//////////4AAAD4AAMOAGNgAAAAAAAAAAAAAAAAAAAAAAAA////gAAAAAAD//////////4AAAD8AAOEAEPgAAAAAAAAAAAAAAAAAAAAAAAAN///wAAAAAAB//////////wAAABcAAOAAAfgAAAAAAAAAAAAAAAAAAAAAAAAA///6AAAAAAA//////////wAAAAcAAHgAMPgAAAAAAAAAAAAAAAAAAAAAAAAA////wAAAAAAP/x///////gAAAAIABzgAfBAAAAAAAAAAAAAAAAAAAAAAAAAA////4AAAAAAPuB///////AAAAAAAB7wA+AAAAAAAAAAAAAAAAAAAAAAAAAAA////4AAAAAAAAAP/////+AAAAAAAA/wD8AAAAAAAAAAAAAAAAAAAAAAAAAAB////4AAAAAAAAAH/////+AAAAAAAAfwX+AQAAAAAAAAAAAAAAAAAAAAAAAAB////+AAAAAAAAAH/////4AAAAAAAAP4f8xYAAAAAAAAAAAAAAAAAAAAAAAAH////8AAAAAAAAAH/////wAAAAAAAAHw//+YAAAAAAAAAAAAAAAAAAAAAAAAH/////wAAAAAAAAP/////gAAAAAAAADwf98bwAAAAAAAAAAAAAAAAAAAAAAAH/////8AAAAAAAAP/////AAAAAAAAAD4f58D5gAAAAAAAAAAAAAAAAAAAAAAH//////4AAAAAAAH////+AAAAAAAAAD8P7wN78AwAAAAAAAAAAAAAAAAAAAAH//////8AAAAAAAB////+AAAAAAAAAA+H55+//gcAAAAAAAAAAAAAAAAAAAAP//////+AAAAAAAB////8AAAAAAAAAA8Ap8A3/wcAAAAAAAAAAAAAAAAAAAAH///////gAAAAAAB////4AAAAAAAAAAfABsAJ/zzAAAAAAAAAAAAAAAAAAAAP///////wAAAAAAA////8AAAAAAAAAAH+AAAI//hgAAAAAAAAAAAAAAAAAAAD///////wAAAAAAA////8AAAAAAAAAAD/gAAA/8A4AAAAAAAAAAAAAAAAAAAD///////gAAAAAAA////8AAAAAAAAAAAP37wB/OAGAAAAAAAAAAAAAAAAAAAB///////gAAAAAAA////8AAAAAAAAAAAAPnAAGHgHAAAAAAAAAAAAAAAAAAAB///////AAAAAAAAf///+AAAAAAAAAAAAAmAACHgBgAAAAAAAAAAAAAAAAAAA//////+AAAAAAAAf///+AAAAAAAAAAAAAAB+HAAAAAAAAAAAAAAAAAAAAAAA//////+AAAAAAAAf///+AwAAAAAAAAAAAAD+HAAAAAAAAAAAAAAAAAAAAAAAf/////8AAAAAAAA////+B4AAAAAAAAAAAA3+HAAAAAAAAAAAAAAAAAAAAAAAf/////8AAAAAAAA////+B4AAAAAAAAAAAB/8HwAADAAAAAAAAAAAAAAAAAAAP/////8AAAAAAAB////+H4AAAAAAAAAAAD//HwAADAAgAAAAAAAAAAAAAAAAD/////4AAAAAAAB////+P4AAAAAAAAAAAH//nwAABADAAAAAAAAAAAAAAAAAA/////4AAAAAAAB////4fwAAAAAAAAAAAP///4AAAAGAAAAAAAAAAAAAAAAAAf////4AAAAAAAB////gPwAAAAAAAAAAAf///4AAAAGAAAAAAAAAAAAAAAAAAf////4AAAAAAAA////APwAAAAAAAAAAB////+AAAAAAAAAAAAAAAAAAAAAAAf////wAAAAAAAAf//+AfgAAAAAAAAAAP////+AAMAAAAAAAAAAAAAAAAAAAAf////wAAAAAAAAf///AfAAAAAAAAAAA//////AAOAAAAAAAAAAAAAAAAAAAAf////gAAAAAAAAP///AfAAAAAAAAAAB//////gADAAAAAAAAAAAAAAAAAAAAf///8AAAAAAAAAP///AfAAAAAAAAAAB//////gAAAAAAAAAAAAAAAAAAAAAAf///wAAAAAAAAAP///AfAAAAAAAAAAB//////4AAAAAAAAAAAAAAAAAAAAAAf///AAAAAAAAAAP//8AOAAAAAAAAAAB//////4AAAAAAAAAAAAAAAAAAAAAAf///AAAAAAAAAAP//4AAAAAAAAAAAAB//////8AAAAAAAAAAAAAAAAAAAAAAf///AAAAAAAAAAH//4AAAAAAAAAAAAA//////8AAAAAAAAAAAAAAAAAAAAAA////AAAAAAAAAAD//4AAAAAAAAAAAAA//////8AAAAAAAAAAAAAAAAAAAAAA///+AAAAAAAAAAB//wAAAAAAAAAAAAAf/////8AAAAAAAAAAAAAAAAAAAAAA///8AAAAAAAAAAB//gAAAAAAAAAAAAA//////8AAAAAAAAAAAAAAAAAAAAAA///4AAAAAAAAAAA//gAAAAAAAAAAAAAf/////4AAAAAAAAAAAAAAAAAAAAAA///wAAAAAAAAAAB/+AAAAAAAAAAAAAAf/w///4AAAAAAAAAAAAAAAAAAAAAA///wAAAAAAAAAAA/8AAAAAAAAAAAAAAf+AP//wAAAAAAAAAAAAAAAAAAAAAA///gAAAAAAAAAAA8AAAAAAAAAAAAAAAfIAH//wAADAAAAAAAAAAAAAAAAAAB//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAD//gAABgAAAAAAAAAAAAAAAAAB//8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/gAABwAAAAAAAAAAAAAAAAAD//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/AAAA+AAAAAAAAAAAAAAAAAD//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAA+AAAAAAAAAAAAAAAAAD/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAB8AAAAAAAAAAAAAAAAAD/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2AAADYAAAAAAAAAAAAAAAAAH/sAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+AAAH4AAAAAAAAAAAAAAAAAH/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeAAAHAAAAAAAAAAAAAAAAAAH/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAA/AAAAAAAAAAAAAAAAAAH/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAAAAAH/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAAAAAAAAAAAAAAP+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwAAAAAAAAAAAAAAAAAAP/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/gAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP+AAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8D4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH8BgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAAAAAB4AAAAAAA4BAAAEAAAAAAAAAAAAAAAAAAAAAAAAAD8AAAAAAAAAAAAAAAAAAP8AAAAGAD//8f///wAAAAAAAAAAAAAAAAAAAAAAADwAAAAAAAAAAAAAAAAAH//34AP//////////4AAAAAAAAAAAAAAAAAAAAAAAT4AAAAAAAAAAAAAAAGD////8A/////////////AAAAAAAAAAAAAAAAAAAAAA/8AAAAAAAAAAAQRwA//////8f/////////////8AAAAAAAAAAAAAAAAAAAAA/+AAAAAAAABAH//////////8f///////////////gAAAAAAAAAAAAAB9AAAP/+AAAAAAAA/////////////5////////////////8AAAAAAAAAAAAAD/AgAH/+AAAAAAAH//////////////////////////////8AAAAAAAAAD3wgD///////AAAAAAAf//////////////////////////////wAAAAAAAB/////H//////+AAAAAAAf//////////////////////////////AAAAAAAH/////////////wAAAAAAP//////////////////////////////4AAAAAGAf////////////8AAAAAAf///////////////////////////////wAAAAAH/////////////+AAAAQAP////////////////////////////////4AAAAD3/////////////8AAAD+A/////////////////////////////////+AAAAB4/////////////wADAP+A/////////////////////////////////wAAAAAAAP////////////h/h/+Af///////////////////////////////+AAAAAAB///////////////5AH9//////////////////////////////////AAAAAAAP////////////////////////////////////////////////////8AAACAAP/////////////////////////////////////////////////////wA////////////////////////////////////////////////////////////AAA///gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";      // bitmap 360×180 de tierra firme (1 bit por grado)
 
@@ -617,29 +635,34 @@ function celebrar(v) {
   const t = $("toast"); t.innerHTML = `<b>+${money(v.monto)}</b> · ${lugar(v)}`;
   t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 3200);
   kaching();
-  render();
+  renderPronto();
   const paso = S.cfg.hito_paso || 1000;
   const h = Math.floor(S.total / paso);
-  if (h > S.hitoVisto) { S.hitoVisto = h; hito(h * paso); }
+  if (h > S.hitoVisto) { S.hitoVisto = h; if (performance.now() - HITO.ultimo > 25000) { HITO.ultimo = performance.now(); hito(h * paso); } }   // festejo como mucho cada 25 s
 }
 
 /* ====================== Render de números ====================== */
+let animTotal = 0;
 function animarTotal() {
-  const desde = S.mostrado, hasta = S.total, t0 = performance.now(), dur = 900;
+  const desde = S.mostrado, hasta = S.total, t0 = performance.now(), dur = 900, id = ++animTotal;
+  S.animando = true;
   function paso(t) {
+    if (id !== animTotal) return;           // llegó otra compra: la animación nueva sigue desde donde iba esta
     const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
     S.mostrado = desde + (hasta - desde) * e;
     $("total").textContent = nf0.format(S.mostrado);
-    if (k < 1) requestAnimationFrame(paso); else { S.mostrado = hasta; $("total").textContent = nf0.format(hasta); }
+    if (k < 1) requestAnimationFrame(paso); else { S.mostrado = hasta; S.animando = false; $("total").textContent = nf0.format(hasta); }
   }
   requestAnimationFrame(paso);
 }
+let renderTimer = 0;
+function renderPronto() { if (renderTimer) return; renderTimer = setTimeout(() => { renderTimer = 0; render(); }, 400); }
 function render() {
   const hoy = hoyISO(), ayer = hoyISO(new Date(Date.now() - 864e5));
   const vHoy = S.ventas.filter(v => fechaDe(v) === hoy), vAyer = S.ventas.filter(v => fechaDe(v) === ayer);
   const totHoy = vHoy.reduce((s, v) => s + v.monto, 0), totAyer = vAyer.reduce((s, v) => s + v.monto, 0);
   const n = S.ventas.length;
-  if (S.cola.length === 0) { $("total").textContent = nf0.format(S.total); S.mostrado = S.total; }
+  if (!S.animando && S.cola.length === 0) { $("total").textContent = nf0.format(S.total); S.mostrado = S.total; }
   $("hoy").textContent = money(totHoy);
   $("compras").textContent = nf0.format(n);
   $("comprasHoy").textContent = nf0.format(vHoy.length);
@@ -794,13 +817,16 @@ setInterval(() => { document.querySelectorAll("#feed .amt span[data-t]").forEach
 /* ====================== Globo ====================== */
 const globo = (() => {
   const cv = $("globe"), ctx = cv.getContext("2d"); let W = 0, H = 0, R = 0, dpr = 1;
-  const raw = atob(LAND_B64); const land = [];
+  const raw = atob(LAND_B64); const land = [];   // [cos(lat), sin(lat), lon] precalculados
   for (let lat = 89; lat >= -89; lat -= 2) for (let lon = -179; lon <= 179; lon += 2) {
-    const px = lon + 180, py = 90 - lat; const b = raw.charCodeAt(py * 45 + (px >> 3)); if (b & (128 >> (px & 7))) land.push([lat * Math.PI / 180, lon * Math.PI / 180]);
+    const px = lon + 180, py = 90 - lat; const b = raw.charCodeAt(py * 45 + (px >> 3));
+    if (b & (128 >> (px & 7))) { const la = lat * Math.PI / 180; land.push([Math.cos(la), Math.sin(la), lon * Math.PI / 180]); }
   }
+  const NIVELES = 6, colores = Array.from({ length: NIVELES }, (_, i) => `rgba(150,190,255,${(0.25 + 0.55 * (i + 0.5) / NIVELES).toFixed(2)})`);
+  const lotes = Array.from({ length: NIVELES }, () => new Float32Array(land.length * 2)), cuentas = new Int32Array(NIVELES);
   const puntos = []; // {lat, lon, t0, nueva}
   const TILT = -18 * Math.PI / 180; let rot = -60 * Math.PI / 180, objetivo = null;
-  function resize() { const r = cv.parentElement.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; R = Math.min(W, H) * 0.42; }
+  function resize() { const r = cv.parentElement.getBoundingClientRect(); dpr = LIVIANO ? 1 : Math.min(1.5, window.devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; R = Math.min(W, H) * 0.42; }
   new ResizeObserver(resize).observe(cv.parentElement); resize();
   function proj(lat, lon) {
     const cl = Math.cos(lat), x1 = cl * Math.sin(lon - rot), y1 = Math.sin(lat), z1 = cl * Math.cos(lon - rot);
@@ -808,8 +834,12 @@ const globo = (() => {
     return [W / 2 + x1 * R, H / 2 - y2 * R, z2];
   }
   function marcar(v, nueva) { const c = coords(v); if (!c) return; const p = { lat: c[0] * Math.PI / 180, lon: c[1] * Math.PI / 180, t0: performance.now(), nueva }; puntos.push(p); if (puntos.length > 400) puntos.shift(); if (nueva) objetivo = { lon: p.lon, t: performance.now() }; }
-  let last = performance.now();
+  let last = performance.now(), ultimoDibujo = 0;
   function frame(t) {
+    requestAnimationFrame(frame);
+    if (LIVIANO && t - ultimoDibujo < 31) return;      // 30 fps alcanza en la tele y deja aire para el resto
+    ultimoDibujo = t;
+    if (LIVIANO && dpr !== 1) resize();
     const dt = Math.min(50, t - last); last = t;
     if (objetivo && t - objetivo.t < 4000) { let d = objetivo.lon - rot; d = Math.atan2(Math.sin(d), Math.cos(d)); rot += d * Math.min(1, dt / 400); }
     else rot += dt * 0.00004;
@@ -818,9 +848,17 @@ const globo = (() => {
     const g = ctx.createRadialGradient(W / 2, H / 2, R * 0.9, W / 2, H / 2, R * 1.25); g.addColorStop(0, "rgba(0,102,204,.28)"); g.addColorStop(1, "rgba(0,102,204,0)");
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(W / 2, H / 2, R * 1.25, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = "rgba(0,0,0,.55)"; ctx.beginPath(); ctx.arc(W / 2, H / 2, R, 0, Math.PI * 2); ctx.fill();
-    // tierra
-    const step = R < 160 ? 2 : 1;
-    for (let i = 0; i < land.length; i += step) { const [x, y, z] = proj(land[i][0], land[i][1]); if (z <= 0) continue; const a = 0.25 + 0.55 * z; ctx.fillStyle = `rgba(150,190,255,${a.toFixed(2)})`; ctx.fillRect(x - 0.8, y - 0.8, 1.6, 1.6); }
+    // tierra: se agrupan los puntos por brillo y se pintan de un solo trazo por grupo
+    const step = R < 160 ? 2 : 1, sr = Math.sin(rot), cr = Math.cos(rot), st = Math.sin(TILT), ct = Math.cos(TILT), cx0 = W / 2, cy0 = H / 2;
+    cuentas.fill(0);
+    for (let i = 0; i < land.length; i += step) {
+      const q = land[i], cl = q[0], sl = q[1], lon = q[2];
+      const sinl = Math.sin(lon) * cr - Math.cos(lon) * sr, cosl = Math.cos(lon) * cr + Math.sin(lon) * sr;   // sin/cos(lon - rot)
+      const z1 = cl * cosl, z2 = sl * st + z1 * ct; if (z2 <= 0) continue;
+      const x = cx0 + cl * sinl * R, y = cy0 - (sl * ct - z1 * st) * R;
+      const n = Math.min(NIVELES - 1, (z2 * NIVELES) | 0), k = cuentas[n]; lotes[n][k] = x; lotes[n][k + 1] = y; cuentas[n] = k + 2;
+    }
+    for (let n = 0; n < NIVELES; n++) { const L = lotes[n], c = cuentas[n]; if (!c) continue; ctx.fillStyle = colores[n]; ctx.beginPath(); for (let k = 0; k < c; k += 2) ctx.rect(L[k] - 0.8, L[k + 1] - 0.8, 1.6, 1.6); ctx.fill(); }
     // borde
     ctx.strokeStyle = "rgba(255,255,255,.12)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(W / 2, H / 2, R, 0, Math.PI * 2); ctx.stroke();
     // compras
@@ -836,23 +874,35 @@ const globo = (() => {
         ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(bx, by, 3, 0, Math.PI * 2); ctx.fill();
       }
     }
-    requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
   return { marcar };
 })();
 
 /* ====================== Hito con confeti ====================== */
+const HITO = { activo: false, hasta: 0, ps: [], ultimo: -1e9 };
 function hito(valor) {
   const ov = $("hitoOverlay"); $("hitoNumero").textContent = nf0.format(valor); ov.classList.add("show"); kaching(true);
-  const cv = $("confeti"), ctx = cv.getContext("2d"); cv.width = innerWidth; cv.height = innerHeight;
+  const cv = $("confeti"), ctx = cv.getContext("2d");
   const cols = ["#34C759", "#0066CC", "#FFFFFF", "#BF5AF2", "#FF9F0A"];
-  const ps = Array.from({ length: 160 }, () => ({ x: innerWidth / 2 + (Math.random() - .5) * 200, y: innerHeight / 2, vx: (Math.random() - .5) * 18, vy: -Math.random() * 16 - 4, s: 4 + Math.random() * 6, c: cols[Math.random() * cols.length | 0], r: Math.random() * Math.PI, w: (Math.random() - .5) * .3, e: Math.random() < .25 }));
-  const t0 = performance.now();
+  const cuantos = LIVIANO ? 60 : 120;
+  for (let i = 0; i < cuantos; i++) HITO.ps.push({ x: innerWidth / 2 + (Math.random() - .5) * 200, y: innerHeight / 2, vx: (Math.random() - .5) * 18, vy: -Math.random() * 16 - 4, s: 4 + Math.random() * 6, c: cols[Math.random() * cols.length | 0], r: Math.random() * Math.PI, w: (Math.random() - .5) * .3 });
+  if (HITO.ps.length > 240) HITO.ps.splice(0, HITO.ps.length - 240);
+  HITO.hasta = performance.now() + (HITO.activo ? 2500 : 4200);   // si ya había un festejo, se extiende un poco
+  if (HITO.activo) return;
+  HITO.activo = true;
+  if (cv.width !== innerWidth || cv.height !== innerHeight) { cv.width = innerWidth; cv.height = innerHeight; }
+  const h = innerHeight + 40;
   function f(t) {
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    for (const p of ps) { p.vy += 0.35; p.x += p.vx; p.y += p.vy; p.vx *= 0.99; p.r += p.w; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); if (p.e) { ctx.font = `${p.s * 3}px system-ui`; ctx.textAlign = "center"; ctx.fillText("💸", 0, p.s); } else { ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * .6); } ctx.restore(); }
-    if (t - t0 < 4200) requestAnimationFrame(f); else { ov.classList.remove("show"); ctx.clearRect(0, 0, cv.width, cv.height); }
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+    for (const p of HITO.ps) {
+      if (p.y > h) continue;
+      p.vy += 0.35; p.x += p.vx; p.y += p.vy; p.vx *= 0.99; p.r += p.w;
+      const c = Math.cos(p.r), s = Math.sin(p.r);
+      ctx.setTransform(c, s, -s, c, p.x, p.y); ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * .6);
+    }
+    if (t < HITO.hasta) requestAnimationFrame(f);
+    else { HITO.activo = false; HITO.ps.length = 0; ov.classList.remove("show"); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); }
   }
   requestAnimationFrame(f);
 }
@@ -886,17 +936,19 @@ if (DEMO) {
    USD 1.200 cada 20 s sobre los datos reales. No escribe nada: al recargar sin ?show vuelve a los datos reales. */
 const SHOW = parseFloat(PARAMS.get("show") || "0");
 if (SHOW > 0 && !DEMO) {
-  const cada = Math.max(3, parseFloat(PARAMS.get("cada") || "20")) * 1000;
+  const rango = String(PARAMS.get("cada") || "3-7").split("-").map(parseFloat).filter(x => x > 0);
+  const cMin = Math.max(1.5, rango[0] || 3), cMax = Math.max(cMin, rango[1] || cMin);
   const lugares = [["Buenos Aires","AR"],["Ciudad de México","MX"],["Madrid","ES"],["Bogotá","CO"],["Miami","US"],["Santiago","CL"],["Lima","PE"],["Montevideo","UY"],["Córdoba","AR"],["Barcelona","ES"],["Medellín","CO"],["Guadalajara","MX"],["Asunción","PY"],["Quito","EC"],["Caracas","VE"],["Rosario","AR"],["Los Ángeles","US"],["Guayaquil","EC"],["Santa Cruz","BO"],["San José","CR"],["Panamá","PA"],["Santo Domingo","DO"],["Mendoza","AR"],["Monterrey","MX"]];
   const nombres = ["Mica", "Sofi", "Cami", "Vale", "Luz", "Agus", "Flor", "Belu", "Nati", "Juli", "Mel", "Cande"];
   let n = 0;
-  setInterval(() => {
+  (function prox() { setTimeout(() => { una(); prox(); }, (cMin + Math.random() * (cMax - cMin)) * 1000); })();
+  function una() {
     const c = lugares[n % lugares.length]; n++;
     const d = new Date();
     const v = { id: "SHOW" + n, fecha: `${hoyISO(d)}T${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}:${String(d.getSeconds()).padStart(2,"0")}`,
                 monto: SHOW, producto: "Curso", nombre: nombres[n % nombres.length] + " " + "ABCDEFGHLMNPRST"[n % 15] + ".", ciudad: c[0], pais: c[1], anuncio: "KS-" + String(1 + n % 12).padStart(2, "0") };
     S.ids.add(v.id); S.ventas.push(v); S.cola.push(v);
-  }, cada);
+  }
 }
 </script>
 </body>
