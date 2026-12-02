@@ -10,6 +10,7 @@
   número que sube, punto en el globo, fila en la lista, ka-ching y festejo en cada hito.
   Servir con: python -m http.server 8732   (en esta carpeta)  →  http://localhost:8732/
   Modo demo (ventas simuladas, para ver cómo se ve): http://localhost:8732/?demo=1
+  Modo show (compras simuladas sobre los datos reales, para mostrar): ...?show=1200&cada=20
 -->
 <style>
 /* MAID STUDIOS — Dark Glass · base.css
@@ -879,6 +880,23 @@ if (DEMO) {
   setInterval(() => { S.pauta.gasto_hoy += 0.05; S.pauta.gasto_total += 0.05; S.pauta.clics_hoy += 1; S.pauta.clics_total += 1; if (Math.random() < .7) { S.embudo.visitas.hoy++; S.embudo.visitas.desde++; } if (Math.random() < .3) { S.embudo.registros.hoy++; S.embudo.registros.desde++; } S.pauta.actualizado = new Date().toISOString(); render(); }, 20000);
 } else {
   leer(); setInterval(leer, CADA_MS);
+}
+
+/* Modo show (para mostrarle el tablero a alguien): ?show=1200&cada=20 agrega una compra simulada de
+   USD 1.200 cada 20 s sobre los datos reales. No escribe nada: al recargar sin ?show vuelve a los datos reales. */
+const SHOW = parseFloat(PARAMS.get("show") || "0");
+if (SHOW > 0 && !DEMO) {
+  const cada = Math.max(3, parseFloat(PARAMS.get("cada") || "20")) * 1000;
+  const lugares = [["Buenos Aires","AR"],["Córdoba","AR"],["Rosario","AR"],["Montevideo","UY"],["Santiago","CL"],["Lima","PE"],["Bogotá","CO"],["Ciudad de México","MX"],["Madrid","ES"],["Miami","US"],["Mendoza","AR"],["Medellín","CO"]];
+  const nombres = ["Mica", "Sofi", "Cami", "Vale", "Luz", "Agus", "Flor", "Belu", "Nati", "Juli", "Mel", "Cande"];
+  let n = 0;
+  setInterval(() => {
+    const c = lugares[n % lugares.length]; n++;
+    const d = new Date();
+    const v = { id: "SHOW" + n, fecha: `${hoyISO(d)}T${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}:${String(d.getSeconds()).padStart(2,"0")}`,
+                monto: SHOW, producto: "Curso", nombre: nombres[n % nombres.length] + " " + "ABCDEFGHLMNPRST"[n % 15] + ".", ciudad: c[0], pais: c[1], anuncio: "KS-" + String(1 + n % 12).padStart(2, "0") };
+    S.ids.add(v.id); S.ventas.push(v); S.cola.push(v);
+  }, cada);
 }
 </script>
 </body>
