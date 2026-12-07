@@ -311,7 +311,7 @@ footer p{max-width:640px;margin:0 auto}
         <div class="paso listo" data-paso="5">
           <div class="tilde"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
           <h3>¡Listo, <span id="saludo"></span>!</h3>
-          <p class="ayuda solo-webinar">Tu lugar está reservado: <span id="w-resumen"></span>. El link privado te llega por mail y WhatsApp ese mismo día. Mientras tanto, la clase gratuita te espera adentro de <strong>Modo Prime</strong>, la comunidad de Kito. Entrá con este mismo correo.</p>
+          <p class="ayuda solo-webinar" id="txt-listo-webinar">Tu lugar está reservado: <span id="w-resumen"></span>. El link privado te llega por mail y WhatsApp ese mismo día. Mientras tanto, la clase gratuita te espera adentro de <strong>Modo Prime</strong>, la comunidad de Kito. Entrá con este mismo correo.</p>
           <p class="ayuda solo-clase">La clase completa está adentro de <strong>Modo Prime</strong>, la comunidad gratis de Kito. Entrá con este mismo correo y arrancá por "Empezá acá".</p>
           <a class="btn solo-webinar" id="btn-cal" href="#" target="_blank" rel="noopener">Agendar el webinar en mi calendario</a>
           <a class="btn" id="btn-skool" href="#" target="_blank" rel="noopener">Entrar a la comunidad (gratis)</a>
@@ -347,14 +347,19 @@ const CONFIG = {
   WHATSAPP: "",
   // Webinar: mientras FIN_UTC sea futuro, la página está en "modo webinar" (misma landing, misma planilla).
   // Para el próximo lanzamiento, cambiar las fechas y los textos acá. INICIO_UTC vacío = sin webinar.
+  // A_CONFIRMAR con texto (ej. "enero") e INICIO_UTC vacío = modo webinar SIN fecha: sin cuenta regresiva
+  // ni botón de calendario; avisa que la fecha llega por mail y WhatsApp. Cuando haya fecha: completar
+  // INICIO_UTC, FIN_UTC, FECHA, FECHA_CORTA, HORA, HORARIOS y CAMPANA, y vaciar A_CONFIRMAR.
+  // (7/12/2026: el webinar del dom 21/12 se pasó a enero, cuando Kito sale del reality.)
   WEBINAR: {
-    INICIO_UTC: "2026-12-21T23:00:00Z",   // 20:00 Argentina = 23:00 UTC
-    FIN_UTC: "2026-12-22T00:30:00Z",
-    FECHA: "Domingo 21 de diciembre",
-    FECHA_CORTA: "dom 21/12",
+    A_CONFIRMAR: "enero",
+    INICIO_UTC: "",          // ej. "2027-01-08T23:00:00Z" (20:00 Argentina = 23:00 UTC)
+    FIN_UTC: "",
+    FECHA: "",               // ej. "Jueves 8 de enero"
+    FECHA_CORTA: "",         // ej. "jue 8/1"
     HORA: "20:00 Argentina",
-    HORARIOS: "17:00 México · 18:00 Colombia y Perú · 20:00 Chile y Uruguay · 00:00 España (ya lunes)",
-    CAMPANA: "webinar-21-12",
+    HORARIOS: "17:00 México · 18:00 Colombia y Perú · 20:00 Chile y Uruguay · 00:00 España",
+    CAMPANA: "webinar-enero",
     TITULO_CAL: "Webinar en vivo con Kito Shelby · Modo Prime"
   },
   PASOS: 4
@@ -439,7 +444,8 @@ form.addEventListener("submit", async e => {
 
 // Modo webinar: se activa solo mientras la fecha no pasó
 const W = CONFIG.WEBINAR || {};
-const EN_WEBINAR = !!(W.INICIO_UTC && new Date(W.FIN_UTC || W.INICIO_UTC) > Date.now());
+const SIN_FECHA = !W.INICIO_UTC && !!W.A_CONFIRMAR;
+const EN_WEBINAR = SIN_FECHA || !!(W.INICIO_UTC && new Date(W.FIN_UTC || W.INICIO_UTC) > Date.now());
 document.body.classList.toggle("webinar", EN_WEBINAR);
 
 // Aviso de visita para el tablero de ventas: una vez por pestaña, sin cookies ni datos personales.
@@ -464,7 +470,17 @@ try {
     sessionStorage.setItem("mp.visita", "1");
   }
 } catch (err) {}
-if (EN_WEBINAR) {
+if (SIN_FECHA) {
+  // Webinar anunciado sin fecha: se junta la gente y la fecha se avisa por mail y WhatsApp.
+  $("#w-fecha").textContent = "En vivo en " + W.A_CONFIRMAR + " · fecha a confirmar";
+  $("#w-hora").parentElement.style.display = "none";
+  $("#w-horarios").textContent = "Te avisamos el día y la hora por mail y WhatsApp, con tiempo.";
+  $("#cuenta").style.display = "none";
+  $("#btn-cal").style.display = "none";
+  $("#link-webinar").textContent = "Webinar en vivo · " + W.A_CONFIRMAR;
+  $("#txt-listo-webinar").innerHTML = "Ya estás en la lista del webinar en vivo de " + W.A_CONFIRMAR
+    + ". Te avisamos la fecha por mail y WhatsApp, y el link privado te llega ese mismo día. Mientras tanto, la clase gratuita te espera adentro de <strong>Modo Prime</strong>, la comunidad de Kito. Entrá con este mismo correo.";
+} else if (EN_WEBINAR) {
   $("#w-fecha").textContent = W.FECHA; $("#w-hora").textContent = W.HORA; $("#w-horarios").textContent = W.HORARIOS;
   $("#w-resumen").textContent = W.FECHA.toLowerCase() + ", " + W.HORA;
   $("#link-webinar").textContent = "Webinar en vivo · " + W.FECHA_CORTA;
