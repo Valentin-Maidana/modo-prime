@@ -344,22 +344,22 @@ const CONFIG = {
   // Comunidad en Skool: adonde va la gente después del formulario.
   SKOOL: "https://www.skool.com/modo-prime-1878/about",
   // Link de invitación a la comunidad de WhatsApp (vacío = no se muestra el botón).
-  WHATSAPP: "",
+  WHATSAPP: "https://chat.whatsapp.com/KXxFv37RoBKGTiiu6hGvsL",
   // Webinar: mientras FIN_UTC sea futuro, la página está en "modo webinar" (misma landing, misma planilla).
   // Para el próximo lanzamiento, cambiar las fechas y los textos acá. INICIO_UTC vacío = sin webinar.
   // A_CONFIRMAR con texto (ej. "enero") e INICIO_UTC vacío = modo webinar SIN fecha: sin cuenta regresiva
   // ni botón de calendario; avisa que la fecha llega por mail y WhatsApp. Cuando haya fecha: completar
   // INICIO_UTC, FIN_UTC, FECHA, FECHA_CORTA, HORA, HORARIOS y CAMPANA, y vaciar A_CONFIRMAR.
-  // (7/12/2026: el webinar del dom 21/12 se pasó a enero, cuando Kito sale del reality.)
+  // (7/12/2026: el webinar del dom 21/12 se pasó a enero. 8/12: confirmado el jueves 7/1 a las 20:00.)
   WEBINAR: {
-    A_CONFIRMAR: "enero",
-    INICIO_UTC: "",          // ej. "2027-01-08T23:00:00Z" (20:00 Argentina = 23:00 UTC)
-    FIN_UTC: "",
-    FECHA: "",               // ej. "Jueves 8 de enero"
-    FECHA_CORTA: "",         // ej. "jue 8/1"
+    A_CONFIRMAR: "",
+    INICIO_UTC: "2027-01-07T23:00:00Z",   // 20:00 Argentina = 23:00 UTC
+    FIN_UTC: "2027-01-08T00:30:00Z",      // 1,5 h
+    FECHA: "Jueves 7 de enero",
+    FECHA_CORTA: "jue 7/1",
     HORA: "20:00 Argentina",
-    HORARIOS: "17:00 México · 18:00 Colombia y Perú · 20:00 Chile y Uruguay · 00:00 España",
-    CAMPANA: "webinar-enero",
+    HORARIOS: "17:00 México · 18:00 Colombia y Perú · 20:00 Chile y Uruguay · 00:00 España (ya viernes)",
+    CAMPANA: "webinar-07-01",
     TITULO_CAL: "Webinar en vivo con Kito Shelby · Modo Prime"
   },
   PASOS: 4
