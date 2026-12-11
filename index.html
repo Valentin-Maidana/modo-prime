@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kito Shelby · Clase gratuita · Modo Prime</title>
+<title>Kito Shelby · Clase gratuita · Familia Shelby</title>
 <meta name="description" content="Clase gratuita de Kito Shelby: cómo tratar tu contenido como un negocio. Dejá tus datos y desbloqueala.">
 <meta name="theme-color" content="#0a1710">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -311,11 +311,11 @@ footer p{max-width:640px;margin:0 auto}
         <div class="paso listo" data-paso="5">
           <div class="tilde"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
           <h3>¡Listo, <span id="saludo"></span>!</h3>
-          <p class="ayuda solo-webinar" id="txt-listo-webinar">Tu lugar está reservado: <span id="w-resumen"></span>. El link privado te llega por mail y WhatsApp ese mismo día. Mientras tanto, la clase gratuita te espera adentro de <strong>Modo Prime</strong>, la comunidad de Kito. Entrá con este mismo correo.</p>
-          <p class="ayuda solo-clase">La clase completa está adentro de <strong>Modo Prime</strong>, la comunidad gratis de Kito. Entrá con este mismo correo y arrancá por "Empezá acá".</p>
+          <p class="ayuda solo-webinar" id="txt-listo-webinar">Tu lugar está reservado: <span id="w-resumen"></span>. El link privado te llega por mail y WhatsApp ese mismo día. Mientras tanto, la clase gratuita te espera adentro de la <strong>Familia Shelby</strong>, la comunidad de Kito. Entrá con este mismo correo.</p>
+          <p class="ayuda solo-clase">La clase completa está adentro de la <strong>Familia Shelby</strong>, la comunidad gratis de Kito. Entrá con este mismo correo y arrancá por "Empezá acá".</p>
           <a class="btn solo-webinar" id="btn-cal" href="#" target="_blank" rel="noopener">Agendar el webinar en mi calendario</a>
           <a class="btn" id="btn-skool" href="#" target="_blank" rel="noopener">Entrar a la comunidad (gratis)</a>
-          <a class="btn" id="btn-wsp" href="#" target="_blank" rel="noopener" hidden>Sumarme al WhatsApp de Modo Prime</a>
+          <a class="btn" id="btn-wsp" href="#" target="_blank" rel="noopener" hidden>Sumarme al WhatsApp de la Familia Shelby</a>
           <p class="recordar solo-webinar">Si no ves el mail, revisá promociones o spam y marcá la dirección como segura.</p>
         </div>
 
@@ -345,6 +345,9 @@ const CONFIG = {
   SKOOL: "https://www.skool.com/modo-prime-1878/about",
   // Link de invitación a la comunidad de WhatsApp (vacío = no se muestra el botón).
   WHATSAPP: "https://chat.whatsapp.com/KXxFv37RoBKGTiiu6hGvsL",
+  // Píxel / dataset de Meta de Familia Shelby (vacío = no se carga nada). Lo completa la sesión de Meta
+  // cuando exista el dataset: PageView + ViewContent al entrar y CompleteRegistration al enviar el formulario.
+  PIXEL: "",
   // Webinar: mientras FIN_UTC sea futuro, la página está en "modo webinar" (misma landing, misma planilla).
   // Para el próximo lanzamiento, cambiar las fechas y los textos acá. INICIO_UTC vacío = sin webinar.
   // A_CONFIRMAR con texto (ej. "enero") e INICIO_UTC vacío = modo webinar SIN fecha: sin cuenta regresiva
@@ -360,7 +363,7 @@ const CONFIG = {
     HORA: "20:00 Argentina",
     HORARIOS: "17:00 México · 18:00 Colombia y Perú · 20:00 Chile y Uruguay · 00:00 España (ya viernes)",
     CAMPANA: "webinar-07-01",
-    TITULO_CAL: "Webinar en vivo con Kito Shelby · Modo Prime"
+    TITULO_CAL: "Webinar en vivo con Kito Shelby · Familia Shelby"
   },
   PASOS: 4
 };
@@ -436,6 +439,7 @@ form.addEventListener("submit", async e => {
     return;
   }
   guardar("kito_clase", "1"); guardar("kito_nombre", datos.nombre);
+  pixel("CompleteRegistration", { content_name: datos.utm_campaign || (EN_WEBINAR ? "webinar" : "clase"), status: true });
   $("#saludo").textContent = datos.nombre.split(" ")[0];
   mostrar(CONFIG.PASOS + 1);
   desbloquear();
@@ -470,6 +474,20 @@ try {
     sessionStorage.setItem("mp.visita", "1");
   }
 } catch (err) {}
+
+// Píxel de Meta (sesión de Meta). Sin CONFIG.PIXEL no se carga. En localhost tampoco, salvo con ?track=1.
+function pixel(evento, datos) { try { if (window.fbq) fbq("track", evento, datos || {}); } catch (e) {} }
+try {
+  const localPx = ["localhost", "127.0.0.1"].includes(location.hostname) && !location.search.includes("track=1");
+  if (CONFIG.PIXEL && !localPx) {
+    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0;
+      t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s) }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+    fbq("init", CONFIG.PIXEL);
+    fbq("track", "PageView");
+    pixel("ViewContent", { content_name: EN_WEBINAR ? "webinar" : "clase" });
+  }
+} catch (err) {}
 if (SIN_FECHA) {
   // Webinar anunciado sin fecha: se junta la gente y la fecha se avisa por mail y WhatsApp.
   $("#w-fecha").textContent = "En vivo en " + W.A_CONFIRMAR + " · fecha a confirmar";
@@ -479,7 +497,7 @@ if (SIN_FECHA) {
   $("#btn-cal").style.display = "none";
   $("#link-webinar").textContent = "Webinar en vivo · " + W.A_CONFIRMAR;
   $("#txt-listo-webinar").innerHTML = "Ya estás en la lista del webinar en vivo de " + W.A_CONFIRMAR
-    + ". Te avisamos la fecha por mail y WhatsApp, y el link privado te llega ese mismo día. Mientras tanto, la clase gratuita te espera adentro de <strong>Modo Prime</strong>, la comunidad de Kito. Entrá con este mismo correo.";
+    + ". Te avisamos la fecha por mail y WhatsApp, y el link privado te llega ese mismo día. Mientras tanto, la clase gratuita te espera adentro de la <strong>Familia Shelby</strong>, la comunidad de Kito. Entrá con este mismo correo.";
 } else if (EN_WEBINAR) {
   $("#w-fecha").textContent = W.FECHA; $("#w-hora").textContent = W.HORA; $("#w-horarios").textContent = W.HORARIOS;
   $("#w-resumen").textContent = W.FECHA.toLowerCase() + ", " + W.HORA;
@@ -503,7 +521,7 @@ if (CONFIG.WHATSAPP) { $("#btn-wsp").href = CONFIG.WHATSAPP; $("#btn-wsp").hidde
 function desbloquear() {
   abierto = true;
   $(".candado", video).lastChild.textContent = CONFIG.VIDEO ? " Tocá para ver la clase" : " Tocá para entrar a la comunidad y ver la clase";
-  $("#nota-video").textContent = CONFIG.VIDEO ? "Clase desbloqueada. Mirala completa." : "Clase desbloqueada: está adentro de la comunidad Modo Prime.";
+  $("#nota-video").textContent = CONFIG.VIDEO ? "Clase desbloqueada. Mirala completa." : "Clase desbloqueada: está adentro de la Familia Shelby, la comunidad de Kito.";
   $$("header [data-ver]").forEach(b => b.lastChild.textContent = " Ver la clase");
 }
 

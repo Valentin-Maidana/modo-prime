@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tablero de ventas · Modo Prime</title>
+<title>Tablero de ventas · Familia Shelby</title>
 <!--
   TABLERO DE VENTAS EN VIVO — MAID STUDIOS Dark Glass
   Lee datos.json cada 10 s (lo escribe actualizar.py) y anima cada venta nueva:
@@ -922,7 +922,7 @@ if (DEMO) {
   const fake = (ms) => { const c = ciudades[Math.random() * ciudades.length | 0], p = productos[Math.random() * productos.length | 0]; n++; const d = new Date(Date.now() - ms); const iso = `${hoyISO(d)}T${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}:00`; return { id: "D" + n, fecha: iso, monto: p[1], producto: p[0], nombre: nombres[Math.random() * nombres.length | 0] + " " + "ABCDEFGHLMNPRST"[Math.random() * 15 | 0] + ".", ciudad: c[0], pais: c[1], anuncio: "KS-" + String(1 + (Math.random() * 12 | 0)).padStart(2, "0") }; };
   const previas = []; for (let i = 0; i < 38; i++) previas.push(fake(Math.random() * 3 * 864e5));
   const inicio = hoyISO(new Date(Date.now() - 3 * 864e5));
-  aplicar({ config: { cliente: "Modo Prime · demo", moneda: "USD", inicio, fin_fundadores: "2026-12-26", hito_paso: 1000, cuenta_meta: "demo" },
+  aplicar({ config: { cliente: "Familia Shelby · demo", moneda: "USD", inicio, fin_fundadores: "2026-12-26", hito_paso: 1000, cuenta_meta: "demo" },
             pauta: { gasto_hoy: 41.2, gasto_ayer: 38.9, gasto_total: 162.4, clics_hoy: 118, clics_total: 463, actualizado: new Date().toISOString() },
             embudo: { visitas: { hoy: 74, desde: 301 }, registros: { hoy: 26, desde: 97 } },
             ventas: previas });

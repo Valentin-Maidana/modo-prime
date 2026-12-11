@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kito en Atrapados · en vivo</title>
+<meta name="theme-color" content="#0a1710">
+<style>
+:root{--fondo:#0a1710;--oro:#d4af37;--oro-claro:#f3dc94;--crema:#ece5d0;--suave:#b9b79f}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(700px 420px at 50% 0%,rgba(31,70,50,.85),transparent 70%),var(--fondo);color:var(--crema);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}
+main{max-width:420px}
+h1{font-size:26px;line-height:1.2;margin-bottom:10px}
+p{color:var(--suave)}
+a{display:inline-block;margin-top:22px;padding:14px 24px;border-radius:999px;background:linear-gradient(100deg,var(--oro),var(--oro-claro),var(--oro));color:#1a1505;font-weight:700;text-decoration:none}
+a:focus-visible{outline:2px solid var(--oro-claro);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Te llevamos al vivo de Kito en Atrapados</h1>
+  <p>Mencionalo en el chat del vivo: cada mención le suma puntos.</p>
+  <a id="ir" href="https://www.youtube.com/results?search_query=CTRL+24%2F7+Atrapados+en+vivo">Ir al vivo en YouTube</a>
+</main>
+<script>
+// Link con seguimiento al vivo del reality (bio y stickers de las historias de Kito, 11/12/2026).
+// Uso: familiashelby.com/atrapados  ·  con origen: familiashelby.com/atrapados/?r=H2  (o r=R05, r=bio, r=tiktok)
+// Cuenta el clic en la planilla (pestaña Visitas, Página = "atrapados"; NO suma a las visitas de la landing)
+// y redirige al vivo. Sin cookies ni datos personales.
+{
+  // ❓ Reemplazar por el link del canal o del vivo cuando lo pase producción (hoy: búsqueda en YouTube).
+  const DESTINO = "https://www.youtube.com/results?search_query=CTRL+24%2F7+Atrapados+en+vivo";
+  const ENDPOINT = "https://script.google.com/macros/s/AKfycbzLQ326XoizF-Iw74DDKovlqKSwP9fNPwPJvg-f-RO2z8Xl68a7axv55I-f7r8619ot/exec";
+  document.getElementById("ir").href = DESTINO;
+  const q = new URLSearchParams(location.search);
+  const local = ["localhost", "127.0.0.1"].includes(location.hostname) && !q.has("track");
+  try {
+    if (!local) {
+      const clic = JSON.stringify({
+        accion: "visita", pagina: "atrapados",
+        utm_source: q.get("utm_source") || "kito-organico",
+        utm_campaign: "atrapados",
+        utm_content: (q.get("r") || q.get("utm_content") || "bio").slice(0, 40),
+        anuncio: "",
+        referencia: (document.referrer || "").replace(/^https?:\/\//, "").split("/")[0],
+        dispositivo: /Mobi|Android/i.test(navigator.userAgent) ? "celular" : "computadora"
+      });
+      if (!navigator.sendBeacon || !navigator.sendBeacon(ENDPOINT, clic)) {
+        fetch(ENDPOINT, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: clic });
+      }
+    }
+  } catch (e) {}
+  if (!q.has("quieto")) setTimeout(() => location.replace(DESTINO), 250);
+}
+</script>
+</body>
+</html>
